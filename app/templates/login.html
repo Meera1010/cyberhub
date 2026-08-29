@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberHub — Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/cyberhub.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #0d1b2a 0%, #0a0f1d 100%);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="cyber-card auth-card">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <i class="fas fa-shield-halved brand-logo" style="font-size: 3rem; color: var(--accent-cyan);"></i>
+      <h2 class="brand-title" style="font-size: 1.8rem; margin-top: 0.5rem;">CYBERHUB</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Cybersecurity Learning &amp; Monitoring Platform</p>
+    </div>
+
+    <div id="auth-error" style="display: none;" class="badge-status bg-critical" style="margin-bottom: 1rem; padding: 0.6rem;"></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label">Username or Email</label>
+        <input type="text" id="username" class="cyber-input" required placeholder="admin or student">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="password" class="cyber-input" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn-cyber" style="width: 100%; justify-content: center; margin-top: 1rem;">
+        <i class="fas fa-sign-in-alt"></i> Authenticate &amp; Access
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+      Don't have an account? <a href="/register" style="color: var(--accent-cyan); text-decoration: none;">Register Here</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const errBox = document.getElementById('auth-error');
+      
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+          localStorage.setItem('access_token', data.access_token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+          window.location.href = '/';
+        } else {
+          errBox.textContent = data.message || 'Login failed';
+          errBox.style.display = 'block';
+        }
+      } catch (err) {
+        errBox.textContent = 'Server connection error';
+        errBox.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
