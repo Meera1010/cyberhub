@@ -1,18 +1,18 @@
-from app.utils.security_tools import compute_sha256, encode_base64, decode_base64, calculate_subnet
+from app.utils.security_tools import SecurityToolsEngine
 from app.utils.sast_engine import SASTEngine
 
 def test_hash_calculation():
-    h = compute_sha256("CyberHub")
+    h = SecurityToolsEngine.compute_hash("CyberHub", "sha256")
     assert isinstance(h, str)
     assert len(h) == 64
 
 def test_base64_encoding():
-    encoded = encode_base64("CyberHub2026")
-    decoded = decode_base64(encoded)
+    encoded = SecurityToolsEngine.encode_base64("CyberHub2026")
+    decoded = SecurityToolsEngine.decode_base64(encoded)
     assert decoded == "CyberHub2026"
 
 def test_subnet_calculator():
-    res = calculate_subnet("192.168.1.1", 24)
+    res = SecurityToolsEngine.calculate_subnet("192.168.1.1", 24)
     assert res["network_address"] == "192.168.1.0"
     assert res["broadcast_address"] == "192.168.1.255"
     assert res["usable_hosts"] == 254

@@ -1,0 +1,22 @@
+{
+  "name": "cyberhub",
+  "version": "1.0.0",
+  "description": "CyberHub Cybersecurity Learning & Monitoring Platform",
+  "main": "app.py",
+  "scripts": {
+    "start": "python main.py",
+    "dev": "python app.py",
+    "test": "pytest"
+  },
+  "keywords": [
+    "cybersecurity",
+    "learning-platform",
+    "soc-dashboard",
+    "siem",
+    "ctf"
+  ],
+  "author": "CyberHub Development Team",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {}
+}
