@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberHub — Register Account</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/cyberhub.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #0d1b2a 0%, #0a0f1d 100%);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      padding: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="cyber-card auth-card">
+    <div style="text-align: center; margin-bottom: 1.5rem;">
+      <i class="fas fa-user-plus" style="font-size: 2.5rem; color: var(--accent-cyan);"></i>
+      <h2 class="brand-title" style="font-size: 1.6rem; margin-top: 0.5rem;">Create Account</h2>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Join CyberHub Cybersecurity Learning &amp; Monitoring Platform</p>
+    </div>
+
+    <div id="reg-error" style="display: none; margin-bottom: 1rem; padding: 0.6rem;" class="badge-status bg-critical"></div>
+
+    <form id="register-form">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input type="text" id="reg-username" class="cyber-input" required placeholder="cyber_hero">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="reg-email" class="cyber-input" required placeholder="hero@cyberhub.local">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Platform Role</label>
+        <select id="reg-role" class="cyber-input">
+          <option value="Student">Student (Learn &amp; Practice)</option>
+          <option value="Analyst">Analyst (SOC &amp; SIEM Monitoring)</option>
+          <option value="Instructor">Instructor (Content Creator)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="reg-password" class="cyber-input" required placeholder="Minimum 8 characters">
+      </div>
+      <button type="submit" class="btn-cyber" style="width: 100%; justify-content: center; margin-top: 1rem;">
+        <i class="fas fa-check-circle"></i> Create Account
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+      Already registered? <a href="/login" style="color: var(--accent-cyan); text-decoration: none;">Log In</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('reg-username').value;
+      const email = document.getElementById('reg-email').value;
+      const role = document.getElementById('reg-role').value;
+      const password = document.getElementById('reg-password').value;
+      const errBox = document.getElementById('reg-error');
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, email, role, password })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+          alert('Registration successful! Redirecting to login...');
+          window.location.href = '/login';
+        } else {
+          errBox.textContent = data.message || 'Registration failed';
+          errBox.style.display = 'block';
+        }
+      } catch (err) {
+        errBox.textContent = 'Server connection error';
+        errBox.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberHub — Cybersecurity Learning & Monitoring Platform</title>
+  <!-- FontAwesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/cyberhub.css">
+</head>
+<body>
+  <div id="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <i class="fas fa-shield-halved brand-logo"></i>
+        <span class="brand-title">CYBERHUB</span>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="#dashboard" class="nav-link active" data-target="dashboard-view"><i class="fas fa-chart-line"></i><span class="nav-text">Dashboard</span></a></li>
+        <li class="nav-item"><a href="#soc" class="nav-link" data-target="soc-view"><i class="fas fa-user-shield"></i><span class="nav-text">SOC Dashboard</span></a></li>
+        <li class="nav-item"><a href="#incidents" class="nav-link" data-target="incidents-view"><i class="fas fa-ticket-alt"></i><span class="nav-text">Incidents</span></a></li>
+        <li class="nav-item"><a href="#threats" class="nav-link" data-target="threats-view"><i class="fas fa-bug"></i><span class="nav-text">Threat Intel</span></a></li>
+        <li class="nav-item"><a href="#logs" class="nav-link" data-target="logs-view"><i class="fas fa-file-alt"></i><span class="nav-text">Log Analyzer</span></a></li>
+        <li class="nav-item"><a href="#network" class="nav-link" data-target="network-view"><i class="fas fa-network-wired"></i><span class="nav-text">Network Analyzer</span></a></li>
+        <li class="nav-item"><a href="#vulnerability" class="nav-link" data-target="vulnerability-view"><i class="fas fa-search-code"></i><span class="nav-text">SAST Scanner</span></a></li>
+        <li class="nav-item"><a href="#tools" class="nav-link" data-target="tools-view"><i class="fas fa-wrench"></i><span class="nav-text">Security Tools</span></a></li>
+        <li class="nav-item"><a href="#learning" class="nav-link" data-target="learning-view"><i class="fas fa-graduation-cap"></i><span class="nav-text">Courses</span></a></li>
+        <li class="nav-item"><a href="#ctf" class="nav-link" data-target="ctf-view"><i class="fas fa-flag"></i><span class="nav-text">CTF Challenges</span></a></li>
+        <li class="nav-item"><a href="#labs" class="nav-link" data-target="labs-view"><i class="fas fa-flask"></i><span class="nav-text">Cyber Labs</span></a></li>
+        <li class="nav-item"><a href="#practice" class="nav-link" data-target="practice-view"><i class="fas fa-code"></i><span class="nav-text">Coding Practice</span></a></li>
+        <li class="nav-item"><a href="#leaderboard" class="nav-link" data-target="leaderboard-view"><i class="fas fa-trophy"></i><span class="nav-text">Leaderboard</span></a></li>
+        <li class="nav-item"><a href="#certificates" class="nav-link" data-target="certificates-view"><i class="fas fa-certificate"></i><span class="nav-text">Certificates</span></a></li>
+        <li class="nav-item"><a href="#profile" class="nav-link" data-target="profile-view"><i class="fas fa-user-cog"></i><span class="nav-text">Profile</span></a></li>
+        <li class="nav-item admin-only"><a href="#admin" class="nav-link" data-target="admin-view"><i class="fas fa-user-lock"></i><span class="nav-text">Admin Panel</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 class="page-title" id="page-heading">Platform Overview</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="user-badge">
+            <i class="fas fa-user-circle" style="font-size: 1.2rem; color: var(--accent-cyan);"></i>
+            <span id="nav-username">Loading...</span>
+            <span id="nav-role" class="user-role-tag role-student">Student</span>
+          </div>
+          <button class="btn-cyber btn-secondary" id="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- SPA View Containers dynamically rendered by app.js -->
+        <div id="view-content"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
