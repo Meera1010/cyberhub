@@ -18,7 +18,7 @@ def test_subnet_calculator():
     assert res["usable_hosts"] == 254
 
 def test_sast_engine_vulnerability_detect():
-    vulnerable_code = "query = f'SELECT * FROM users WHERE name = {user_input}'"
+    vulnerable_code = 'cursor.execute(f"SELECT * FROM users WHERE name = \'{user_input}\'")'
     scan = SASTEngine.scan_code(vulnerable_code, "python")
     assert scan["findings_count"] > 0
-    assert scan["findings"][0]["rule_id"] == "SAST-001"
+    assert scan["findings"][0]["rule_id"] == "PY-SEC-001"

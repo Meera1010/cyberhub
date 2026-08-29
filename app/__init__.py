@@ -23,6 +23,8 @@ def create_app(config_class=Config):
     from app.routes.log_analyzer import log_bp
     from app.routes.practice import practice_bp
     from app.routes.admin import admin_bp
+    from app.routes.user import user_bp
+    from app.routes.certificates import certificates_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(dashboard_bp, url_prefix="/api/dashboard")
@@ -36,6 +38,8 @@ def create_app(config_class=Config):
     app.register_blueprint(log_bp, url_prefix="/api/log-analyzer")
     app.register_blueprint(practice_bp, url_prefix="/api/practice")
     app.register_blueprint(admin_bp, url_prefix="/api/admin")
+    app.register_blueprint(user_bp, url_prefix="/api/user")
+    app.register_blueprint(certificates_bp, url_prefix="/api/certificates")
 
     @app.route("/")
     def index():
